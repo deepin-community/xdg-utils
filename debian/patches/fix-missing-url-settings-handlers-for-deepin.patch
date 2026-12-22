@@ -1,0 +1,41 @@
+Description: xdg-settings: Fix missing url settings handlers for Deepin
+ Add get/check/set_url_scheme_handler_deepin() forwarding to the
+ generic handlers, so that xdg-settings can query and set the
+ default URL scheme handler on Deepin instead of failing with
+ "no method for ...".
+Author: Slatian <baschdel@disroot.org>
+Origin: upstream, https://gitlab.freedesktop.org/xdg/xdg-utils/-/merge_requests/172
+ commit fdd90bb3f992d20bfd10e5a0c86d38a59a006f6f
+Forwarded: not-needed
+Last-Update: 2026-12-22
+
+--- a/scripts/xdg-settings.in
++++ b/scripts/xdg-settings.in
+@@ -731,6 +731,27 @@
+ }
+ 
+ # }}} KDE
++# {{{ Deepin
++
++# (scheme)
++get_url_scheme_handler_deepin()
++{
++	get_url_scheme_handler_generic "$@"
++}
++
++# (scheme, desktop_file_name)
++check_url_scheme_handler_deepin()
++{
++	check_url_scheme_handler_generic "$@"
++}
++
++# (scheme, desktop_file_name)
++set_url_scheme_handler_deepin()
++{
++	set_url_scheme_handler_generic "$@"
++}
++
++# }}} Deepin
+ # {{{ GNOME
+ 
+ get_url_scheme_handler_gnome()
