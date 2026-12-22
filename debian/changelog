@@ -1,3 +1,11 @@
+xdg-utils (1.2.1-2deepin3) unstable; urgency=medium
+
+  * Add fix-missing-url-settings-handlers-for-deepin.patch: backport
+    upstream MR !172 so xdg-settings provides Deepin URL scheme
+    handlers (get/check/set) via the generic implementation.
+
+ -- rewine <luhongxu@deepin.org>  Tue, 22 Dec 2026 11:16:47 +0800
+
 xdg-utils (1.2.1-2deepin2) unstable; urgency=medium
 
   * add new case for dde 
